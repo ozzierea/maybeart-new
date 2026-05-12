@@ -1,0 +1,15 @@
+# Target modern browsers only - removes legacy polyfills
+# This reduces bundle size by ~13KB
+
+# Production
+[production]
+chrome >= 90
+firefox >= 90
+safari >= 14
+edge >= 90
+
+# Development (same as production)
+[development]
+last 1 chrome version
+last 1 firefox version
+last 1 safari version

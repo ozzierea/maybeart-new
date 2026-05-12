@@ -1,0 +1,6 @@
+node_modules/
+.env
+uploads/nfts/*
+uploads/avatars/*
+!uploads/nfts/.gitkeep
+!uploads/avatars/.gitkeep

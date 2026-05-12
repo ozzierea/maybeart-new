@@ -1,0 +1,50 @@
+{
+  "name": "MaybeArt - NFT & Physical Art Marketplace",
+  "short_name": "MaybeArt",
+  "description": "Discover, collect, and sell extraordinary NFTs and physical artwork on Solana",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#8B5CF6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["art", "finance", "shopping"],
+  "screenshots": [
+    {
+      "src": "/screenshots/home.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "label": "MaybeArt Homepage"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gallery",
+      "url": "/gallery",
+      "description": "Browse all NFTs"
+    },
+    {
+      "name": "Auctions",
+      "url": "/auctions",
+      "description": "View live auctions"
+    },
+    {
+      "name": "Create NFT",
+      "url": "/dashboard/create",
+      "description": "Mint your artwork"
+    }
+  ]
+}

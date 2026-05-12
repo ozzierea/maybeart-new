@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Styles */
+:root {
+  --primary: #E91E8F;
+  --secondary: #00D4FF;
+  --accent-purple: #8B5CF6;
+  --dark: #0a0a0a;
+  --dark-100: #1a1a1a;
+  --dark-200: #2a2a2a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--dark);
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* Custom Utility Classes */
+@layer utilities {
+  /* Neon Text Effects */
+  .text-neon-pink {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary);
+  }
+
+  .text-neon-cyan {
+    color: var(--secondary);
+    text-shadow: 0 0 10px var(--secondary), 0 0 20px var(--secondary), 0 0 30px var(--secondary);
+  }
+
+  .text-neon-purple {
+    color: var(--accent-purple);
+    text-shadow: 0 0 10px var(--accent-purple), 0 0 20px var(--accent-purple), 0 0 30px var(--accent-purple);
+  }
+
+  /* Gradient Backgrounds */
+  .bg-gradient-dark {
+    background: linear-gradient(180deg, var(--dark) 0%, var(--dark-100) 100%);
+  }
+
+  .bg-gradient-purple {
+    background: linear-gradient(135deg, var(--dark) 0%, #1a1a2e 50%, #16213e 100%);
+  }
+
+  .bg-gradient-neon {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 50%, var(--secondary) 100%);
+  }
+
+  /* Border Glow Effects */
+  .border-glow-pink {
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 10px rgba(233, 30, 143, 0.3), inset 0 0 10px rgba(233, 30, 143, 0.1);
+  }
+
+  .border-glow-cyan {
+    border: 1px solid var(--secondary);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3), inset 0 0 10px rgba(0, 212, 255, 0.1);
+  }
+
+  .border-glow-purple {
+    border: 1px solid var(--accent-purple);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.3), inset 0 0 10px rgba(139, 92, 246, 0.1);
+  }
+
+  /* Card Styles */
+  .card-dark {
+    background: var(--dark-100);
+    border: 1px solid var(--dark-200);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .card-dark:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(233, 30, 143, 0.2);
+    transform: translateY(-4px);
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, #c4167a 100%);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(233, 30, 143, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--secondary);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid var(--secondary);
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: var(--secondary);
+    color: var(--dark);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  }
+
+  /* Input Styles */
+  .input-dark {
+    background: var(--dark-100);
+    border: 1px solid var(--dark-200);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: white;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+
+  .input-dark:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(233, 30, 143, 0.3);
+  }
+
+  .input-dark::placeholder {
+    color: #666666;
+  }
+
+  /* Date/time input styling for dark theme */
+  .input-dark[type="date"],
+  .input-dark[type="datetime-local"] {
+    color-scheme: dark;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .input-dark[type="date"]::-webkit-calendar-picker-indicator,
+  .input-dark[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    opacity: 0.7;
+  }
+
+  .input-dark[type="date"]::-webkit-calendar-picker-indicator:hover,
+  .input-dark[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+
+  /* Hide number input spinners/arrows */
+  .input-dark[type="number"]::-webkit-inner-spin-button,
+  .input-dark[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .input-dark[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  /* Glass Effect */
+  .glass {
+    background: rgba(26, 26, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(233, 30, 143, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(233, 30, 143, 0.8);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.5s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+/* Mobile Menu Animation */
+.mobile-menu-enter {
+  transform: translateX(100%);
+}
+
+.mobile-menu-enter-active {
+  transform: translateX(0);
+  transition: transform 0.3s ease-out;
+}
+
+.mobile-menu-exit {
+  transform: translateX(0);
+}
+
+.mobile-menu-exit-active {
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in;
+}
