@@ -4,6 +4,8 @@ import Button from '@/components/ui/Button';
 import NFTCard from '@/components/ui/NFTCard';
 import Link from 'next/link';
 import Image from 'next/image';
+
+import Butler from '@/components/Butler';
 import type { NFT, Artist, Auction } from '@/data/dummyData';
 import { nftService, artistService, auctionService, tokenService } from '@/services/api';
 import { FiUpload, FiDollarSign, FiUsers, FiTrendingUp, FiArrowRight, FiClock, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
@@ -567,111 +569,80 @@ const Home: React.FC = () => {
 
   const topArtist = allArtists[0] || null;
 
-  return (
-    <Layout
-      title="MaybeArt - NFT & Physical Art Marketplace on Solana"
-      description="Discover, collect, and sell extraordinary NFTs and physical artwork on the premier Solana marketplace. Support artists, win auctions, earn through staking. Turn your passion into profits."
-      keywords={['Solana NFT marketplace', 'buy NFT', 'sell art online', 'crypto art', 'physical art NFT', 'NFT auction', 'artist grants', 'staking rewards']}
-    >
+ return (
+  <Layout
+    title="MaybeArt - NFT & Physical Art Marketplace on Solana"
+    description="Discover, collect, and sell extraordinary NFTs and physical artwork on the premier Solana marketplace. Support artists, win auctions, earn through staking. Turn your passion into profits."
+    keywords={[
+      'Solana NFT marketplace',
+      'buy NFT',
+      'sell art online',
+      'crypto art',
+      'physical art NFT',
+      'NFT auction',
+      'artist grants',
+      'staking rewards',
+    ]}
+  >
+    <div className="w-full max-w-[100vw] overflow-x-hidden">
       {/* ==================== HERO SECTION ==================== */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-        {/* Background Gradient */}
+      <section className="relative min-h-[90vh] flex items-center overflow-x-hidden">
         <div className="absolute inset-0 bg-gradient-purple" />
 
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-50
-           left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-pulse-slow" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse-slow" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent-purple/10 rounded-full blur-3xl" />
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-20 left-4 sm:left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-pulse-slow" />
+          <div className="absolute bottom-20 right-4 sm:right-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse-slow" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[600px] h-[600px] bg-accent-purple/10 rounded-full blur-3xl" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <div className="text-center lg:text-left">
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 overflow-x-hidden">
+          <div className="grid grid-cols-1 gap-12 items-center">
+            <div className="w-full min-w-0 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-dark-100/50 backdrop-blur-sm rounded-full border border-dark-200 mb-6">
                 <BsLightningCharge className="text-accent-gold" />
                 <span className="text-sm text-gray-light">Powered by Solana</span>
-                               
               </div>
 
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight break-words">
                 <span className="text-neon-pink">MAYBE</span>
                 <span className="text-secondary">ART</span>
                 <br />
-                <span className="text-white text-3xl md:text-4xl lg:text-5xl">Where Art Meets Blockchain</span>
+                <span className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
+                  Where Art Meets Blockchain
+                </span>
               </h1>
-              <div>  
-                
- 
-               
- </div>
 
               <p className="text-lg md:text-xl text-gray-light mb-8 max-w-xl mx-auto lg:mx-0">
                 Discover, collect, and sell extraordinary NFTs and physical artwork.
                 Turn your passion into profits on the premier Solana marketplace.
               </p>
 
+              <div className="w-full max-w-full overflow-x-hidden">
+                <Butler />
+              </div>
 
-              {/* JOHN BUTLER STUFF */}
-       <div
-  style={{
-    width: '100%',
-    height: '100%',
-     display:'flex',
-    flexDirection:'row'
-  }}
->
-                                     <img src ='https://s1.ticketm.net/dam/a/8bc/6b6857d4-c27d-49aa-8b49-5f15d1a648bc_SOURCE'/>
-                                           <div style={{
-                                            display: 'flex',
-                                            width: '75%',
-                                            flexDirection:'column',
-                                            justifyContent:'center',
-                                             alignContent:'center',
-                                            
-                                            height:'100%'
-                                          
+              <div className="hidden lg:flex relative w-full justify-center mt-12 lg:mt-20 overflow-hidden">
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+                  <div className="w-[280px] sm:w-[360px] lg:w-[500px] h-[280px] sm:h-[360px] lg:h-[500px] bg-primary/30 rounded-full blur-[80px] lg:blur-[100px]" />
+                </div>
 
-                                           }}
-                          
+                <div className="relative z-10 w-full max-w-[420px] overflow-hidden">
+                  <HeroCardStack nfts={heroStackNfts} liveAuction={liveAuction} />
+                </div>
+              </div>
 
-                                           > 
-                                                <h1></h1>                                      <h1  className='text-3xl ml-20 md:text-4xl lg:text-5xl font-bold mb-6 leading-tight'>John Butlers Previously unreleased Material!!</h1>
+              <div className="lg:hidden relative w-full max-w-sm mx-auto mt-10 overflow-hidden">
+                <MobileHeroCards nfts={heroStackNfts} liveAuction={liveAuction} />
+              </div>
 
-                                           <p className='ml-20'> In 1994 in Escondido, California Jon Butler along with the band Vitamin played The Metaphor Cafe. 
-
-                                            a 4 track recording was made which contains 5 never before heard songs by John Butler and Ozzie Rea, and minutes of John's usual dialog in between songs. This cassette tape is available for you to bid on.
-                                           </p>
-
-                                            <Link href="/auction/auction-john-butler-first-live-performance-e823e8" 
-                                            className='ml-20 mt-5'
-                                            
-                                            >
-                  <Button variant="primary" size="lg">
-                   JOHN BUTLER AUCTION 
-                    <FiArrowRight />
-                  </Button>
-                </Link>
-
-                                           </div>
-
-                                              
-                                           
-                                            
- 
-  
-
-              </div>. 
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8 mt-10">
                 <Link href="/gallery">
                   <Button variant="primary" size="lg">
-                    Explore Gallery 
+                    Explore Gallery
                     <FiArrowRight />
                   </Button>
                 </Link>
+
                 <Link href="/dashboard/create">
                   <Button variant="secondary" size="lg">
                     <FiUpload />
@@ -680,7 +651,6 @@ const Home: React.FC = () => {
                 </Link>
               </div>
 
-              {/* Quick Stats */}
               <div className="flex flex-wrap justify-center lg:justify-start gap-8 pt-4">
                 <div>
                   <p className="text-2xl md:text-3xl font-bold text-white">
@@ -688,12 +658,14 @@ const Home: React.FC = () => {
                   </p>
                   <p className="text-sm text-gray">Artworks</p>
                 </div>
+
                 <div>
                   <p className="text-2xl md:text-3xl font-bold text-white">
                     {stats.artists > 0 ? `${stats.artists.toLocaleString()}+` : '--'}
                   </p>
                   <p className="text-sm text-gray">Artists</p>
                 </div>
+
                 <div>
                   <p className="text-2xl md:text-3xl font-bold text-white">
                     {stats.volume > 0 ? `${stats.volume.toLocaleString()} SOL` : '--'}
@@ -702,122 +674,40 @@ const Home: React.FC = () => {
                 </div>
               </div>
             </div>
-
-            {/* Right Content - Swipeable Hero Cards (Desktop) */}
-            <div className="relative hidden lg:block pt-32">
-              {/* Background Glow Effects */}
-              <div className="absolute top-1/5 left-1/2 -translate-x-1/2 -translate-y-1/6 w-[500px] h-[500px] bg-primary/30 rounded-full blur-[100px]" />
-
-              <div className="relative z-10">
-                {/* <HeroCardStack nfts={heroStackNfts} liveAuction={liveAuction} /> */}
-
-                {/* Floating Elements */}
- 
-                {/* Top Left - Live Bid Notification
-                {liveAuction && liveAuction.bids && liveAuction.bids.length > 0 && (
-                  <div className="absolute -left-16 top-8 bg-dark-100 border border-green-500/30 rounded-xl p-4 shadow-lg animate-fadeIn" style={{ animationDelay: '0.3s' }}>
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
-                        <FiTrendingUp className="text-green-500 text-xl" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-green-400">New Bid!</p>
-                        <p className="text-lg font-bold text-white">+{liveAuction.minBidIncrement} SOL</p>
-                        <p className="text-xs text-gray">Just now</p>
-                      </div>
-                    </div>
-                  </div>
-                )} */}
-
-                {/* Top Right - Total Volume */}
-                {stats.volume > 0 && (
-                  <div className="absolute -right-8 top-4 bg-dark-100 border border-secondary/30 rounded-xl p-3 shadow-lg animate-fadeIn" style={{ animationDelay: '0.5s' }}>
-                    <div className="text-center">
-                      <p className="text-xs text-gray mb-1">Total Volume</p>
-                      <p className="text-xl font-bold text-secondary">{stats.volume.toLocaleString()}</p>
-                      <p className="text-xs text-secondary">SOL</p>
-                    </div>
-                  </div>
-                )}
-
-                {/* Bottom Left - Artist Card */}
-                {topArtist && (
-                  <div className="absolute -left-12 bottom-24 bg-dark-100 border border-dark-200 rounded-xl p-3 shadow-lg animate-fadeIn" style={{ animationDelay: '0.7s' }}>
-                    <div className="flex items-center gap-3">
-                      <div className="relative">
-                        <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-accent-purple">
-                          <Image
-                            src={getImageUrl(topArtist.avatar)}
-                            alt={topArtist.name}
-                            fill
-                            className="object-cover"
-                          />
-                        </div>
-                        <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-dark-100" />
-                      </div>
-                      <div>
-                        {/* <p className="text-xs text-gray">Top Artist</p>
-                        <p className="text-sm font-semibold text-white">{topArtist.name}</p> */}
-                        {/* <div className="flex items-center gap-1">
-                          <span className="text-xs text-accent-gold">★</span>
-                          <span className="text-xs text-gray">{topArtist.totalSales} Sales</span>
-                        </div> */}
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Bottom Right - NFT Count */}
-                {allNfts.length > 0 && (
-                  <div className="absolute -right-4 bottom-16 bg-gradient-to-r from-primary to-accent-purple rounded-xl p-4 shadow-lg animate-fadeIn" style={{ animationDelay: '0.9s' }}>
-                    <div className="text-center">
-                      <p className="text-3xl font-bold text-white">
-                        {allNfts.length >= 1000
-                          ? `${(allNfts.length / 1000).toFixed(1)}K`
-                          : allNfts.length}
-                      </p>
-                      <p className="text-xs text-white/80">NFTs Listed</p>
-                    </div>
-                  </div>
-                )}
-
-                {/* Floating Dots Decoration */}
-                <div className="absolute top-1/2 -left-20 w-2 h-2 bg-primary rounded-full animate-ping" style={{ animationDuration: '2s' }} />
-                <div className="absolute bottom-1/3 -right-16 w-3 h-3 bg-secondary rounded-full animate-ping" style={{ animationDuration: '3s' }} />
-                <div className="absolute top-1/4 right-0 w-2 h-2 bg-accent-purple rounded-full animate-ping" style={{ animationDuration: '2.5s' }} />
-              </div>
-            </div>
-
-            {/* Mobile Hero - Swipeable Cards */}
-            <div className="lg:hidden relative">
-              <div className="max-w-sm mx-auto">
-                <MobileHeroCards nfts={heroStackNfts} liveAuction={liveAuction} />
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
       {/* ==================== LIVE AUCTION BANNER ==================== */}
       {liveAuction && (
-        <section className="bg-gradient-to-r from-primary/20 via-accent-purple/20 to-secondary/20 border-y border-dark-200">
+        <section className="bg-gradient-to-r from-primary/20 via-accent-purple/20 to-secondary/20 border-y border-dark-200 overflow-x-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 px-3 py-1 bg-red-500/20 rounded-full">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="flex items-center gap-2 px-3 py-1 bg-red-500/20 rounded-full flex-shrink-0">
                   <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
                   <span className="text-red-400 font-semibold text-sm">LIVE</span>
                 </div>
-                <div>
-                  <p className="text-white font-semibold">{liveAuction.nft.title}</p>
-                  <p className="text-sm text-gray">Current bid: <span className="text-secondary font-bold">{formatSOL(liveAuction.currentBid)} SOL</span></p>
+
+                <div className="min-w-0">
+                  <p className="text-white font-semibold break-words">
+                    {liveAuction.nft.title}
+                  </p>
+                  <p className="text-sm text-gray">
+                    Current bid:{' '}
+                    <span className="text-secondary font-bold">
+                      {formatSOL(liveAuction.currentBid)} SOL
+                    </span>
+                  </p>
                 </div>
               </div>
-              <div className="flex items-center gap-4">
+
+              <div className="flex flex-col sm:flex-row items-center gap-4">
                 <div className="flex items-center gap-2 text-gray">
                   <FiClock />
                   <span>Auction active</span>
                 </div>
+
                 <Link href={`/auction/${liveAuction.slug || liveAuction.id}`}>
                   <Button variant="primary" size="sm">
                     View Auction
@@ -830,16 +720,18 @@ const Home: React.FC = () => {
       )}
 
       {/* ==================== FEATURED NFTs ==================== */}
-      <section className="py-20 bg-dark">
+      <section className="py-20 bg-dark overflow-x-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between mb-12">
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
                 Explore <span className="text-primary">Artworks</span>
               </h2>
-              <p className="text-gray">Discover extraordinary NFTs from talented artists worldwide</p>
+              <p className="text-gray">
+                Discover extraordinary NFTs from talented artists worldwide
+              </p>
             </div>
+
             <Link href="/gallery" className="mt-4 md:mt-0">
               <Button variant="outline" size="sm">
                 View All
@@ -848,7 +740,6 @@ const Home: React.FC = () => {
             </Link>
           </div>
 
-          {/* NFT Grid */}
           {featuredNFTs.length > 0 ? (
             <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {featuredNFTs.map((nft) => (
@@ -857,7 +748,9 @@ const Home: React.FC = () => {
             </div>
           ) : (
             <div className="text-center py-16">
-              <p className="text-gray text-lg mb-4">No featured artworks available yet.</p>
+              <p className="text-gray text-lg mb-4">
+                No featured artworks available yet.
+              </p>
               <Link href="/dashboard/create">
                 <Button variant="primary" size="sm">
                   Be the First to Create
@@ -870,9 +763,8 @@ const Home: React.FC = () => {
       </section>
 
       {/* ==================== HOW IT WORKS ==================== */}
-      <section className="py-20 bg-dark-100">
+      <section className="py-20 bg-dark-100 overflow-x-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               How It <span className="text-secondary">Works</span>
@@ -882,50 +774,52 @@ const Home: React.FC = () => {
             </p>
           </div>
 
-          {/* Steps Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Step 1 */}
             <div className="text-center group">
               <div className="w-20 h-20 mx-auto mb-6 bg-dark-200 rounded-2xl flex items-center justify-center border border-dark-300 group-hover:border-primary group-hover:shadow-neon-pink transition-all">
                 <IoWalletOutline className="text-3xl text-primary" />
               </div>
-              <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary font-bold text-sm mb-4">1</div>
+              <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary font-bold text-sm mb-4">
+                1
+              </div>
               <h3 className="text-xl font-semibold text-white mb-2">Connect Wallet</h3>
               <p className="text-gray text-sm">Connect your Phantom wallet to get started</p>
             </div>
 
-            {/* Step 2 */}
             <div className="text-center group">
               <div className="w-20 h-20 mx-auto mb-6 bg-dark-200 rounded-2xl flex items-center justify-center border border-dark-300 group-hover:border-secondary group-hover:shadow-neon-cyan transition-all">
                 <FiUpload className="text-3xl text-secondary" />
               </div>
-              <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary/20 text-secondary font-bold text-sm mb-4">2</div>
+              <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary/20 text-secondary font-bold text-sm mb-4">
+                2
+              </div>
               <h3 className="text-xl font-semibold text-white mb-2">Upload Artwork</h3>
               <p className="text-gray text-sm">Upload your digital or physical artwork</p>
             </div>
 
-            {/* Step 3 */}
             <div className="text-center group">
               <div className="w-20 h-20 mx-auto mb-6 bg-dark-200 rounded-2xl flex items-center justify-center border border-dark-300 group-hover:border-accent-purple group-hover:shadow-neon-purple transition-all">
                 <BsLightningCharge className="text-3xl text-accent-purple" />
               </div>
-              <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-purple/20 text-accent-purple font-bold text-sm mb-4">3</div>
+              <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-purple/20 text-accent-purple font-bold text-sm mb-4">
+                3
+              </div>
               <h3 className="text-xl font-semibold text-white mb-2">Mint NFT</h3>
               <p className="text-gray text-sm">We pay the gas fee - it&apos;s free for artists!</p>
             </div>
 
-            {/* Step 4 */}
             <div className="text-center group">
               <div className="w-20 h-20 mx-auto mb-6 bg-dark-200 rounded-2xl flex items-center justify-center border border-dark-300 group-hover:border-accent-gold transition-all">
                 <FiDollarSign className="text-3xl text-accent-gold" />
               </div>
-              <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-gold/20 text-accent-gold font-bold text-sm mb-4">4</div>
+              <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-gold/20 text-accent-gold font-bold text-sm mb-4">
+                4
+              </div>
               <h3 className="text-xl font-semibold text-white mb-2">Get Paid</h3>
               <p className="text-gray text-sm">Earn 75% from every sale instantly</p>
             </div>
           </div>
 
-          {/* CTA */}
           <div className="text-center mt-12">
             <Link href="/dashboard/profile">
               <Button variant="primary" size="lg">
@@ -938,9 +832,8 @@ const Home: React.FC = () => {
       </section>
 
       {/* ==================== TOP ARTISTS ==================== */}
-      <section className="py-20 bg-dark">
+      <section className="py-20 bg-dark overflow-x-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between mb-12">
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
@@ -948,6 +841,7 @@ const Home: React.FC = () => {
               </h2>
               <p className="text-gray">Featured artists and musicians on MaybeArt</p>
             </div>
+
             <Link href="/gallery" className="mt-4 md:mt-0">
               <Button variant="outline" size="sm">
                 View All
@@ -956,7 +850,6 @@ const Home: React.FC = () => {
             </Link>
           </div>
 
-          {/* Artists Carousel with next/prev and auto-scroll */}
           {topArtists.length > 0 ? (
             <ArtistsCarousel artists={allArtists} />
           ) : (
@@ -975,38 +868,50 @@ const Home: React.FC = () => {
 
       {/* ==================== $MAYBEART TOKEN SECTION ==================== */}
       <section className="py-20 bg-gradient-purple relative overflow-hidden">
-        {/* Background Elements */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <div>
+            <div className="min-w-0">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/20 rounded-full mb-6">
                 <span className="text-primary font-semibold">$MAYBEART</span>
                 <span className="text-gray-light">Token</span>
               </div>
+
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
                 Empowering <span className="text-primary">Creators</span>
               </h2>
+
               <p className="text-gray-light mb-8">
                 Buy $MAYBEART tokens to participate in governance, vote on artist grants,
                 and support the creative community. Stake your tokens to earn voting power.
               </p>
 
-              <div className="grid grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                 <div className="bg-dark-100/50 backdrop-blur-sm rounded-xl p-4 border border-dark-200">
                   <p className="text-sm text-gray mb-1">100 Tokens</p>
-                  <p className="text-2xl font-bold text-white">{tokenData.price > 0 ? `${(Math.min(tokenData.price, 0.01) * 100).toFixed(1)} SOL` : '--'}</p>
+                  <p className="text-2xl font-bold text-white">
+                    {tokenData.price > 0
+                      ? `${(Math.min(tokenData.price, 0.01) * 100).toFixed(1)} SOL`
+                      : '--'}
+                  </p>
                 </div>
+
                 <div className="bg-dark-100/50 backdrop-blur-sm rounded-xl p-4 border border-dark-200">
                   <p className="text-sm text-gray mb-1">Per Token</p>
-                  <p className="text-2xl font-bold text-white">{tokenData.price > 0 ? `${Math.min(tokenData.price, 0.01)} SOL` : '--'}</p>
+                  <p className="text-2xl font-bold text-white">
+                    {tokenData.price > 0 ? `${Math.min(tokenData.price, 0.01)} SOL` : '--'}
+                  </p>
                 </div>
+
                 <div className="bg-dark-100/50 backdrop-blur-sm rounded-xl p-4 border border-dark-200">
                   <p className="text-sm text-gray mb-1">Total Supply</p>
-                  <p className="text-2xl font-bold text-white">{tokenData.totalSupply !== '0' ? `${(parseInt(tokenData.totalSupply.replace(/,/g, '')) / 1000000).toFixed(0)}M` : '--'}</p>
+                  <p className="text-2xl font-bold text-white">
+                    {tokenData.totalSupply !== '0'
+                      ? `${(parseInt(tokenData.totalSupply.replace(/,/g, '')) / 1000000).toFixed(0)}M`
+                      : '--'}
+                  </p>
                 </div>
               </div>
 
@@ -1016,6 +921,7 @@ const Home: React.FC = () => {
                     Buy Tokens
                   </Button>
                 </Link>
+
                 <Link href="/staking">
                   <Button variant="secondary" size="lg">
                     Stake & Vote
@@ -1024,15 +930,16 @@ const Home: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Content - Features */}
-            <div className="space-y-4">
+            <div className="space-y-4 min-w-0">
               <div className="bg-dark-100/50 backdrop-blur-sm rounded-xl p-6 border border-dark-200 flex items-start gap-4 hover:border-primary transition-colors">
                 <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center flex-shrink-0">
                   <MdHowToVote className="text-2xl text-primary" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-white mb-1">Governance Voting</h3>
-                  <p className="text-sm text-gray">Stake 100+ tokens to get 1 vote on artist grants and platform decisions</p>
+                  <p className="text-sm text-gray">
+                    Stake 100+ tokens to get 1 vote on artist grants and platform decisions
+                  </p>
                 </div>
               </div>
 
@@ -1042,7 +949,9 @@ const Home: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold text-white mb-1">Artist Grants</h3>
-                  <p className="text-sm text-gray">$5,000 grants funded by 10% of every sale, voted by the community</p>
+                  <p className="text-sm text-gray">
+                    $5,000 grants funded by 10% of every sale, voted by the community
+                  </p>
                 </div>
               </div>
 
@@ -1052,7 +961,9 @@ const Home: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold text-white mb-1">Platform Growth</h3>
-                  <p className="text-sm text-gray">Token value grows with platform success and trading volume</p>
+                  <p className="text-sm text-gray">
+                    Token value grows with platform success and trading volume
+                  </p>
                 </div>
               </div>
             </div>
@@ -1061,7 +972,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ==================== STATS SECTION ==================== */}
-      <section className="py-16 bg-dark border-t border-dark-200">
+      <section className="py-16 bg-dark border-t border-dark-200 overflow-x-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
@@ -1070,18 +981,21 @@ const Home: React.FC = () => {
               </p>
               <p className="text-gray">Total Artworks</p>
             </div>
+
             <div className="text-center">
               <p className="text-4xl md:text-5xl font-bold text-secondary mb-2">
                 {stats.artists > 0 ? `${stats.artists.toLocaleString()}+` : '--'}
               </p>
               <p className="text-gray">Artists</p>
             </div>
+
             <div className="text-center">
               <p className="text-4xl md:text-5xl font-bold text-accent-purple mb-2">
                 {stats.sales > 0 ? `${stats.sales.toLocaleString()}+` : '--'}
               </p>
               <p className="text-gray">Total Sales</p>
             </div>
+
             <div className="text-center">
               <p className="text-4xl md:text-5xl font-bold text-accent-gold mb-2">
                 {stats.volume > 0 ? `${stats.volume.toLocaleString()} SOL` : '--'}
@@ -1093,15 +1007,17 @@ const Home: React.FC = () => {
       </section>
 
       {/* ==================== CTA SECTION ==================== */}
-      <section className="py-20 bg-dark-100">
+      <section className="py-20 bg-dark-100 overflow-x-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Ready to Start Your <span className="text-primary">Journey</span>?
           </h2>
+
           <p className="text-gray-light mb-8 max-w-2xl mx-auto">
             Join thousands of artists and collectors on MaybeArt.
             Create your artist page today and turn your passion into profits.
           </p>
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/dashboard/profile">
               <Button variant="primary" size="lg">
@@ -1109,6 +1025,7 @@ const Home: React.FC = () => {
                 <FiArrowRight />
               </Button>
             </Link>
+
             <Link href="/gallery">
               <Button variant="secondary" size="lg">
                 Explore Gallery
@@ -1117,8 +1034,9 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
-    </Layout>
-  );
+    </div>
+  </Layout>
+);
 };
 
 export default Home;
